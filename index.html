@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Meet Someone New</title>
+<style>
+:root{
+ --bg:#f4f1ea;--paper:#fffdf8;--ink:#24313a;--muted:#71808a;
+ --navy:#243746;--teal:#4d8b86;--coral:#c97967;--line:#ddd8ce;
+ --soft:#edf3f1;--gold:#c49b4b;--shadow:0 12px 30px rgba(45,52,55,.09)
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,Segoe UI,Arial,sans-serif;min-height:100vh}
+.app{max-width:1080px;margin:auto;padding:26px}
+.top{display:flex;justify-content:space-between;gap:25px;align-items:flex-start;margin-bottom:24px}
+.eyebrow{font-size:11px;letter-spacing:1.7px;font-weight:800;color:var(--teal);text-transform:uppercase}
+.top h1{margin:5px 0 8px;font-size:clamp(30px,4vw,44px);font-weight:750;letter-spacing:-1px}
+.muted{color:var(--muted);line-height:1.65}
+.score{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:12px 18px;text-align:center;min-width:105px;box-shadow:var(--shadow)}
+.score b{display:block;font-size:25px;color:var(--navy)}
+.nav{display:flex;gap:5px;background:#e9e5dc;padding:5px;border-radius:15px;overflow:auto;margin-bottom:18px}
+.nav button{border:0;background:transparent;color:#68747b;padding:10px 14px;border-radius:11px;white-space:nowrap;cursor:pointer;font-weight:650}
+.nav button.active{background:var(--paper);color:var(--navy);box-shadow:0 2px 8px #0000000d}
+.progress{height:4px;background:#ded9cf;border-radius:8px;overflow:hidden;margin-bottom:22px}
+.progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--teal),var(--coral));transition:.3s}
+.screen{display:none}.screen.active{display:block}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:24px;padding:30px;box-shadow:var(--shadow)}
+h2{margin:5px 0 8px;font-size:30px;letter-spacing:-.5px}
+h3{margin:3px 0 10px}
+.instruction{background:var(--soft);border-left:4px solid var(--teal);padding:15px 17px;border-radius:12px;margin:18px 0;line-height:1.65}
+.mission{background:#faf8f2;border:1px solid var(--line);border-radius:17px;padding:19px;margin:15px 0}
+.mission b{color:var(--navy)}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:19px}
+.primary,.secondary,.choice{border:0;border-radius:12px;padding:12px 17px;font-weight:750;cursor:pointer}
+.primary{background:var(--navy);color:white}.secondary{background:#e8e4dc;color:var(--navy)}
+.choice{background:white;color:var(--navy);border:1px solid var(--line);text-align:left;transition:.15s}
+.choice:hover{border-color:var(--teal);transform:translateY(-1px)}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.person{background:white;border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 5px 16px #00000008}
+.person .avatar{font-size:34px}.person .name{font-size:21px;font-weight:750;margin:5px 0 10px}.facts{line-height:1.75}
+.pill{background:#eaf1ef;border-radius:30px;padding:7px 11px;display:inline-block;margin:3px;color:#365e5a;font-size:14px}
+.question{font-size:22px;font-weight:700;margin:22px 0 12px}
+.feedback{min-height:24px;margin-top:10px;font-weight:650}.good{color:#398062}.bad{color:#b45f55}
+textarea,input{width:100%;background:white;border:1px solid var(--line);border-radius:11px;color:var(--ink);padding:12px;font:inherit}
+textarea{min-height:120px;resize:vertical}.label{display:block;color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:1px;margin:13px 0 6px;font-weight:750}
+.checklist{display:grid;grid-template-columns:1fr 1fr;gap:8px}.check{background:white;padding:11px;border-radius:9px;color:#5d6a72;border:1px solid #e5e0d7}
+.center{text-align:center}.big{font-size:52px}
+@media(max-width:720px){.grid,.grid3,.checklist{grid-template-columns:1fr}.app{padding:14px}.card{padding:21px}.top{align-items:flex-start}}
+</style>
+</head>
+<body>
+<div class="app">
+<div class="top">
+ <div><div class="eyebrow">Lesson 2 · social English</div><h1>Meet Someone New</h1><div class="muted">Meet someone, discover their story, and introduce them to others.</div></div>
+ <div class="score">Points<b id="score">0</b><small id="status">Ready</small></div>
+</div>
+<div class="nav">
+<button class="active" onclick="go('start')">Start</button><button onclick="go('warm')">1 · Warm Up</button><button onclick="go('interview')">2 · Interview</button><button onclick="go('memory')">3 · Remember</button><button onclick="go('report')">4 · Report</button><button onclick="go('final')">5 · Introduce</button>
+</div><div class="progress"><span id="bar"></span></div>
+
+<section class="screen active" id="start"><div class="card">
+<div class="eyebrow">Your conversation</div><h2>Let's get to know someone.</h2>
+<p class="muted">Today, you are not completing a grammar exercise. You are using English to meet a real person and find out who they are.</p>
+<div class="instruction"><b>Your conversation:</b> warm up → ask → listen → remember → tell → introduce.</div>
+<div class="mission"><b>Conversation rule:</b> Don't read everything like a script. Look at the prompts, listen to your partner, and react naturally.</div>
+<div class="btns"><button class="primary" onclick="go('warm')">Start →</button></div>
+</div></section>
+
+<section class="screen" id="warm"><div class="card">
+<div class="eyebrow">Warm-up · 3 quick moments</div><h2>What would you say?</h2>
+<p class="muted">Choose the most natural response. Then say it aloud.</p><div id="warmBox"></div>
+</div></section>
+
+<section class="screen" id="interview"><div class="card">
+<div class="eyebrow">Ask & listen</div><h2>Get to Know Your Partner</h2>
+<p class="muted">Work with a partner. Take turns asking and answering. You can use the support cards below.</p>
+<div class="instruction"><b>Step 1:</b> Greet your partner.<br><b>Step 2:</b> Ask the questions.<br><b>Step 3:</b> Listen carefully.<br><b>Step 4:</b> Ask one follow-up question of your own.<br><b>Step 5:</b> Finish naturally: <i>Nice to meet you!</i> / <i>It was nice talking to you!</i></div>
+<div class="grid" id="questionsCards"></div>
+<div class="mission"><b>Useful reactions:</b><br>
+<span class="pill">Really?</span><span class="pill">Oh, nice!</span><span class="pill">Me too!</span><span class="pill">That's interesting.</span><span class="pill">What about you?</span><span class="pill">Sorry, can you repeat that, please?</span>
+</div>
+<div class="btns"><button class="primary" onclick="completeMission('interview','memory',20)">I finished the interview ✓</button></div>
+</div></section>
+
+<section class="screen" id="memory"><div class="card">
+<div class="eyebrow">Listen & remember</div><h2>What do you remember?</h2>
+<p class="muted">Put your partner's answers away. Don't look at their notes.</p>
+<div class="instruction"><b>First:</b> say five facts about your partner from memory.<br><b>Second:</b> compare with your notes.<br><b>Third:</b> give yourself 1 point for every correct fact.</div>
+<div class="grid3">
+<div class="person"><h3>Fact 1</h3><p>Where is your partner from?</p></div>
+<div class="person"><h3>Fact 2</h3><p>What is their job or student status?</p></div>
+<div class="person"><h3>Fact 3</h3><p>What is a favorite thing?</p></div>
+<div class="person"><h3>Fact 4</h3><p>What is one hobby or interest?</p></div>
+<div class="person"><h3>Fact 5</h3><p>What is one extra fact?</p></div>
+<div class="person"><h3>Bonus</h3><p>Can you remember their birthday or age?</p></div>
+</div>
+<div class="mission"><b>Language target:</b> Try to use <i>he is / she is / they are</i>, not only names.</div>
+<div class="btns"><button class="primary" onclick="completeMission('memory','report',20)">I remembered & reported my facts ✓</button></div>
+</div></section>
+
+<section class="screen" id="report"><div class="card">
+<div class="eyebrow">Tell the story</div><h2>Tell Us About Your Partner</h2>
+<p class="muted">Now transform the interview into a short spoken report about your partner.</p>
+<div class="instruction"><b>Build your report in 4 steps:</b><br>
+1. Introduce the person: <i>This is...</i><br>
+2. Say where they are from: <i>He/She is from...</i><br>
+3. Add 2–3 personal facts: <i>He/She is a... / His/Her favorite ... is...</i><br>
+4. Add one extra detail: <i>He/She is interested in...</i> or <i>His/Her hobbies are...</i>
+</div>
+<label class="label">Your report notes</label>
+<textarea id="reportText" placeholder="This is...
+He/She is from...
+He/She is...
+His/Her favorite ... is...
+His/Her hobbies are..."></textarea>
+<div class="mission"><b>Before speaking, check:</b>
+<div class="checklist"><div class="check">☐ I used he / she correctly.</div><div class="check">☐ I used is / are correctly.</div><div class="check">☐ I included at least 5 facts.</div><div class="check">☐ I can say it without reading every word.</div></div></div>
+<div class="btns"><button class="primary" onclick="completeMission('report','final',25)">I'm ready to introduce my partner →</button></div>
+</div></section>
+
+<section class="screen" id="final"><div class="card">
+<div class="eyebrow">Final conversation</div><h2>Introduce Your Partner</h2>
+<p class="muted">Now put everything together. Speak for about <b>30–45 seconds</b>.</p>
+<div class="instruction"><b>Round 1 — Supported:</b> You may look at your report.<br><br><b>Round 2 — Challenge:</b> Put it away. Introduce your partner again using only your memory.</div>
+<div class="mission"><h3>Your speaking frame</h3>
+<p><b>This is</b> __________.</p>
+<p><b>He/She is from</b> __________.</p>
+<p><b>He/She is</b> __________.</p>
+<p><b>His/Her favorite</b> __________ <b>is</b> __________.</p>
+<p><b>His/Her hobbies are</b> __________.</p>
+<p><b>One interesting thing about him/her is</b> __________.</p>
+</div>
+<div class="mission"><b>Audience challenge:</b> After the presentation, one classmate asks the presenter a question about the person.</div>
+<div class="btns"><button class="primary" onclick="finish()">Complete final challenge 🏆</button></div>
+</div></section>
+
+<section class="screen" id="done"><div class="card center">
+<div class="big">🏆</div><div class="eyebrow">Conversation complete</div><h2 id="doneTitle">You made a real connection!</h2><p class="muted" id="doneText"></p>
+<div class="instruction" style="text-align:left"><b>Teacher follow-up:</b> Ask 2–3 students to introduce their partners without looking at their notes. Listen especially for <i>is / are</i>, pronouns, and question forms.</div>
+<button class="primary" onclick="location.reload()">Run it again</button>
+</div></section>
+</div>
+<script>
+const warm=[
+["You meet a new classmate. What is the best opening?","Hi! I'm Ana. Nice to meet you.","What you are name?","You name?"],
+["Your partner says: “I'm from Cali.” What can you say?","Oh, nice! What about you?","I am too?","Where you are?"],
+["You didn't hear the answer. What can you say?","Sorry, can you repeat that, please?","No hear.","Repeat your answer."]
+];
+const qs=[
+["Greeting","Hi! How are you?"],
+["Name","What's your name?"],
+["Origin","Where are you from?"],
+["Work / study","Are you a student? / Are you a teacher? / What is your job?"],
+["Age","How old are you?"],
+["Birthday","When is your birthday?"],
+["Favorite","What is your favorite food / music / movie?"],
+["Hobbies","What are your hobbies?"],
+["Extra","Are you from this city? / Is your family here?"],
+["Follow-up","Choose one more question based on your partner's answer."]
+];
+let score=0;
+function points(n){score+=n;document.getElementById('score').textContent=score;document.getElementById('status').textContent=score>=60?'Excellent!':'Keep going!'}
+function go(id){
+document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+const ids=['start','warm','interview','memory','report','final','done'];document.getElementById('bar').style.width=(ids.indexOf(id)/(ids.length-1)*100)+'%';
+document.querySelectorAll('.nav button').forEach((b,i)=>b.classList.toggle('active',i===ids.indexOf(id)));
+}
+function buildWarm(){let b=document.getElementById('warmBox');warm.forEach((x,i)=>{let d=document.createElement('div');d.className='mission';d.innerHTML='<div class="question">'+(i+1)+'. '+x[0]+'</div><div class="btns">'+[x[1],x[2],x[3]].map((o,j)=>'<button class="choice" onclick="warmAns(this,'+(j===0)+','+i+')">'+o+'</button>').join('')+'</div><div class="feedback" id="w'+i+'"></div>';b.appendChild(d)})}
+function warmAns(btn,ok,i){btn.parentElement.querySelectorAll('button').forEach(x=>x.disabled=true);let f=document.getElementById('w'+i);if(ok){f.textContent='✓ Good choice. Say it aloud now.';f.className='feedback good';points(5)}else{f.innerHTML='✗ Better choice: <b>'+warm[i][1]+'</b>';f.className='feedback bad'}}
+function buildQs(){let b=document.getElementById('questionsCards');qs.forEach((q,i)=>{let d=document.createElement('div');d.className='person';d.innerHTML='<div class="eyebrow">QUESTION '+(i+1)+'</div><div class="name">'+q[0]+'</div><div class="facts">'+q[1]+'</div>';b.appendChild(d)})}
+function completeMission(from,to,n){points(n);go(to)}
+function finish(){points(30);go('done');document.getElementById('doneText').textContent='You finished with '+score+' points. The real goal was not the score: you used English to ask, listen, remember, and tell someone else\'s story.'}
+buildWarm();buildQs();
+</script>
+</body>
+</html>
